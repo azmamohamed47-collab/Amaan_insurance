@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="so" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amaan Insurance | Caymis Caafimaad, Gaari, Bajaaj, Ganacsi iyo Gaas</title>
+    <meta name="description" content="Amaan Insurance waxay bixisaa caymis caafimaad, ganacsi, gawaari, bajaaj iyo gaas. Codso caymis online ah dhowr daqiiqo gudahood.">
+    <link id="cmsFavicon" rel="icon" href="">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .azure-gradient { background: linear-gradient(135deg, #007FFF 0%, #0047AB 100%); }
+        .azure-text {
+            background: linear-gradient(135deg, #38BDF8, #007FFF);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .grid-bg {
+            background-image:
+                linear-gradient(to right, rgba(56,189,248,.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(56,189,248,.06) 1px, transparent 1px);
+            background-size: 48px 48px;
+            -webkit-mask-image: radial-gradient(ellipse at 30% 0%, #000 20%, transparent 70%);
+            mask-image: radial-gradient(ellipse at 30% 0%, #000 20%, transparent 70%);
+        }
+        .card-hover { transition: transform .25s ease, border-color .25s ease; }
+        .card-hover:hover { transform: translateY(-4px); border-color: rgba(56,189,248,.45); }
+        .card-hover:hover .icon-box { background: linear-gradient(135deg, #007FFF, #0047AB); color: #fff; }
+        .icon-box { transition: background .25s ease, color .25s ease; }
+        .gas-card { background: linear-gradient(160deg, rgba(249,115,22,.14), rgba(0,127,255,.10)); border-color: rgba(251,146,60,.35); }
+        details summary::-webkit-details-marker { display: none; }
+        details[open] .chev { transform: rotate(180deg); }
+        .chev { transition: transform .2s ease; }
+        @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+        .floaty { animation: floaty 5s ease-in-out infinite; }
+        :focus-visible { outline: 2px solid #38BDF8; outline-offset: 3px; border-radius: 8px; }
+        @media (prefers-reduced-motion: reduce) {
+            .floaty { animation: none; }
+            .card-hover, .card-hover:hover { transition: none; transform: none; }
+            html { scroll-behavior: auto !important; }
+        }
+        section[id] { scroll-margin-top: 90px; }
+    </style>
+</head>
+<body class="bg-neutral-950 text-white antialiased">
+
+    <!-- Header / Navbar -->
+    <header class="sticky top-0 z-50 bg-neutral-950/80 backdrop-blur-md border-b border-neutral-800">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#home" class="flex items-center space-x-3">
+                <div id="cmsLogoBox" class="w-10 h-10 rounded-xl azure-gradient flex items-center justify-center text-white font-black text-2xl shadow-lg shadow-blue-500/20 overflow-hidden">A</div>
+                <span id="cmsBrandText" class="text-lg sm:text-xl font-extrabold tracking-wide">AMAAN <span class="azure-text">INSURANCE</span></span>
+            </a>
+            <nav class="hidden lg:flex items-center space-x-7 text-sm font-semibold text-neutral-300">
+                <a href="#home" class="hover:text-blue-400 transition">Bogga Hore</a>
+                <a href="#services" class="hover:text-blue-400 transition">Adeegyada</a>
+                <a href="#how" class="hover:text-blue-400 transition">Sida Ay u Shaqayso</a>
+                <a href="#pricing" class="hover:text-blue-400 transition">Qiimaha</a>
+                <a href="#contact-payment" class="hover:text-blue-400 transition">Xiriirka</a>
+                <a href="#faq" class="hover:text-blue-400 transition">Su'aalo</a>
+            </nav>
+            <div class="flex items-center gap-3">
+                <a href="admin-login.html" class="hidden sm:inline-block px-5 py-2.5 rounded-xl border border-blue-500/30 hover:border-blue-400 text-sm font-bold text-blue-400 transition">
+                    Admin Portal
+                </a>
+                <a href="#apply" class="hidden md:inline-block px-5 py-2.5 rounded-xl azure-gradient text-sm font-bold shadow-lg shadow-blue-500/20 hover:opacity-90 transition">
+                    Dalbo Caymis
+                </a>
+                <button id="menuBtn" type="button" aria-label="Fur menu-ga" aria-expanded="false" aria-controls="mobileMenu"
+                    class="lg:hidden w-11 h-11 rounded-xl border border-neutral-800 flex items-center justify-center text-neutral-300">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobileMenu" class="hidden lg:hidden border-t border-neutral-800 bg-neutral-950">
+            <nav class="max-w-7xl mx-auto px-6 py-4 flex flex-col text-sm font-semibold text-neutral-300">
+                <a href="#home" class="py-3 border-b border-neutral-900">Bogga Hore</a>
+                <a href="#services" class="py-3 border-b border-neutral-900">Adeegyada</a>
+                <a href="#how" class="py-3 border-b border-neutral-900">Sida Ay u Shaqayso</a>
+                <a href="#pricing" class="py-3 border-b border-neutral-900">Qiimaha</a>
+                <a href="#contact-payment" class="py-3 border-b border-neutral-900">Xiriirka</a>
+                <a href="#faq" class="py-3 border-b border-neutral-900">Su'aalo Joogto ah</a>
+                <a href="#apply" class="py-3 text-blue-400">Dalbo Caymis</a>
+                <a href="admin-login.html" class="py-3 text-neutral-500">Admin Portal</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative overflow-hidden">
+        <div class="grid-bg absolute inset-0 pointer-events-none"></div>
+        <div class="absolute -top-32 -left-24 w-96 h-96 rounded-full bg-blue-600/20 blur-3xl pointer-events-none"></div>
+
+        <div class="relative py-16 lg:py-24 px-6 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
+            <div class="space-y-7">
+                <span id="cmsHeroBadge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold bg-blue-500/10 text-blue-400 border border-blue-500/20">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    Dalabka online ah waa furan yahay maalin kasta
+                </span>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.1] tracking-tight">
+                    <span id="cmsHeroTitle">Hadday wax kugu dhacaan,</span> <span id="cmsHeroHighlight" class="azure-text">waan kuu taagan nahay.</span>
+                </h1>
+                <p id="cmsHeroDesc" class="text-neutral-300 text-base lg:text-lg leading-relaxed max-w-xl">
+                    Caymiska caafimaadka, gaarigaaga, bajaajkaaga, ganacsigaaga iyo gaaska. Dooro mid, buuxi foomka, oo koontadaada waa la furayaa. Magdhowna si degdeg ah ayaa lagu siinayaa.
+                </p>
+                <div class="flex flex-wrap items-center gap-4 pt-2">
+                    <a id="cmsHeroBtn1" href="#apply" class="px-8 py-4 rounded-2xl azure-gradient text-white font-extrabold shadow-lg shadow-blue-500/25 hover:opacity-90 transition">
+                        Dalbo Hadda
+                    </a>
+                    <a id="cmsHeroBtn2" href="#services" class="px-8 py-4 rounded-2xl bg-neutral-900 border border-neutral-800 font-bold hover:border-blue-500/50 transition">
+                        Eeg Adeegyada
+                    </a>
+                </div>
+
+                <!-- Quick picker -->
+                <div class="pt-4">
+                    <p class="text-xs text-neutral-500 mb-3">Maxaad rabtaa inaad ka ilaaliso?</p>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" data-policy="Caafimaad" class="pick px-4 py-2 rounded-full text-xs font-semibold bg-neutral-900 border border-neutral-800 hover:border-blue-400 hover:text-blue-300 transition">🏥 Caafimaad</button>
+                        <button type="button" data-policy="Gawaarida" class="pick px-4 py-2 rounded-full text-xs font-semibold bg-neutral-900 border border-neutral-800 hover:border-blue-400 hover:text-blue-300 transition">🚗 Gaari</button>
+                        <button type="button" data-policy="Bajaajta" class="pick px-4 py-2 rounded-full text-xs font-semibold bg-neutral-900 border border-neutral-800 hover:border-blue-400 hover:text-blue-300 transition">🛺 Bajaaj</button>
+                        <button type="button" data-policy="Business" class="pick px-4 py-2 rounded-full text-xs font-semibold bg-neutral-900 border border-neutral-800 hover:border-blue-400 hover:text-blue-300 transition">🏢 Ganacsi</button>
+                        <button type="button" data-policy="Gaas" class="pick px-4 py-2 rounded-full text-xs font-semibold bg-neutral-900 border border-neutral-800 hover:border-orange-400 hover:text-orange-300 transition">🔥 Gaas</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative">
+                <div class="absolute -inset-1 azure-gradient rounded-3xl blur-xl opacity-25"></div>
+                <div class="relative bg-neutral-900 border border-neutral-800 p-3 rounded-3xl overflow-hidden shadow-2xl">
+                    <img id="cmsHeroImage" src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=900&q=80" alt="Kooxda Amaan Insurance oo macmiil la hadlaysa" class="rounded-2xl w-full h-[340px] sm:h-[440px] object-cover">
+                </div>
+                <div class="floaty absolute -bottom-6 -left-4 sm:-left-8 bg-neutral-900/95 backdrop-blur border border-neutral-700 rounded-2xl p-4 shadow-xl flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-lg">✓</div>
+                    <div>
+                        <p class="text-sm font-bold">Magdhow la bixiyay</p>
+                        <p class="text-xs text-neutral-400">Ku dhawaad 48 saac gudahood</p>
+                    </div>
+                </div>
+                <div class="absolute -top-5 -right-2 sm:-right-6 bg-neutral-900/95 backdrop-blur border border-neutral-700 rounded-2xl px-4 py-3 shadow-xl">
+                    <p class="text-2xl font-black azure-text leading-none" data-cms="stat_customers">3,000+</p>
+                    <p class="text-[11px] text-neutral-400 mt-1">Macaamiil ku qanacsan</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-neutral-900/50 border-y border-neutral-800/60 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+                <h2 id="cmsServicesTitle" class="text-3xl lg:text-4xl font-extrabold">Noocyada <span class="azure-text">Caymiska</span> Aan Bixinno</h2>
+                <p id="cmsServicesSubtitle" class="text-neutral-400 text-sm lg:text-base">Dooro nooca ku habboon baahidaada. Mid walbaa wuxuu leeyahay qiimo iyo magdhow cad.</p>
+            </div>
+
+            <div id="cmsServicesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="card-hover bg-neutral-900 border border-neutral-800 p-8 rounded-3xl group flex flex-col">
+                    <div class="icon-box w-12 h-12 rounded-2xl bg-blue-500/10 text-blue-400 flex items-center justify-center text-xl mb-6">🏥</div>
+                    <h3 class="text-lg font-bold mb-2">Caymiska Caafimaadka</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed mb-5">Ku daboola dhakhtar, daawo, isbitaal iyo qalliin adiga iyo qoyskaagaba, adigoon ka welwelin lacagta degdegga ah.</p>
+                    <button type="button" data-policy="Caafimaad" class="pick mt-auto self-start text-sm font-bold text-blue-400 hover:text-blue-300">Dalbo caymiskan →</button>
+                </div>
+                <div class="card-hover bg-neutral-900 border border-neutral-800 p-8 rounded-3xl group flex flex-col">
+                    <div class="icon-box w-12 h-12 rounded-2xl bg-blue-500/10 text-blue-400 flex items-center justify-center text-xl mb-6">🏢</div>
+                    <h3 class="text-lg font-bold mb-2">Caymiska Business-ka</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed mb-5">Ka ilaali dukaankaaga, bakhaarkaaga iyo alaabtaada dab, tuugo iyo khasaare kale oo lama filaan ah.</p>
+                    <button type="button" data-policy="Business" class="pick mt-auto self-start text-sm font-bold text-blue-400 hover:text-blue-300">Dalbo caymiskan →</button>
+                </div>
+                <div class="card-hover bg-neutral-900 border border-neutral-800 p-8 rounded-3xl group flex flex-col">
+                    <div class="icon-box w-12 h-12 rounded-2xl bg-blue-500/10 text-blue-400 flex items-center justify-center text-xl mb-6">🚗</div>
+                    <h3 class="text-lg font-bold mb-2">Caymiska Gawaarida</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed mb-5">Shil, burbur ama xatooyo, gaarigaaga waa la sii hagaajinayaa ama waa lagu magdhabayaa si degdeg ah.</p>
+                    <button type="button" data-policy="Gawaarida" class="pick mt-auto self-start text-sm font-bold text-blue-400 hover:text-blue-300">Dalbo caymiskan →</button>
+                </div>
+                <div class="card-hover bg-neutral-900 border border-neutral-800 p-8 rounded-3xl group flex flex-col">
+                    <div class="icon-box w-12 h-12 rounded-2xl bg-blue-500/10 text-blue-400 flex items-center justify-center text-xl mb-6">🛺</div>
+                    <h3 class="text-lg font-bold mb-2">Caymiska Bajaajta</h3>
+                    <p class="text-neutral-400 text-sm leading-relaxed mb-5">Loogu talagalay darawalada bajaajta. Haddii bajaajku xumaado, shaqadaadu ma joogsato.</p>
+                    <button type="button" data-policy="Bajaajta" class="pick mt-auto self-start text-sm font-bold text-blue-400 hover:text-blue-300">Dalbo caymiskan →</button>
+                </div>
+                <div class="card-hover gas-card border p-8 rounded-3xl lg:col-span-2 relative overflow-hidden">
+                    <div class="absolute -right-10 -top-10 w-48 h-48 rounded-full bg-orange-500/10 blur-2xl"></div>
+                    <div class="relative grid grid-cols-1 md:grid-cols-5 gap-6 items-center">
+                        <div class="md:col-span-3">
+                            <div class="flex items-center gap-3 mb-5">
+                                <div class="w-12 h-12 rounded-2xl bg-orange-500/15 text-orange-400 flex items-center justify-center text-xl">🔥</div>
+                                <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-orange-500/15 text-orange-300 border border-orange-500/30">Cusub</span>
+                            </div>
+                            <h3 class="text-xl font-extrabold mb-2">Caymiska Gaaska</h3>
+                            <p class="text-neutral-300 text-sm leading-relaxed mb-5">Gaasku wuu faa'iido badan yahay, laakiin dhibaato ayuu keeni karaa haddii uu daato ama dab qabsado. Caymiskani wuxuu ilaaliyaa goobaha iibiya gaaska, bakhaarada, gawaarida qaada iyo guryaha isticmaala.</p>
+                            <button type="button" data-policy="Gaas" class="pick px-6 py-3 rounded-xl bg-orange-500 hover:bg-orange-400 text-neutral-950 text-sm font-extrabold transition">Dalbo Caymiska Gaaska</button>
+                        </div>
+                        <ul class="md:col-span-2 space-y-3 text-sm text-neutral-200">
+                            <li class="flex gap-3"><span class="text-orange-400">✓</span> Dab iyo qarax gaas</li>
+                            <li class="flex gap-3"><span class="text-orange-400">✓</span> Daato iyo khasaare alaab</li>
+                            <li class="flex gap-3"><span class="text-orange-400">✓</span> Gaas lagu wado gaari</li>
+                            <li class="flex gap-3"><span class="text-orange-400">✓</span> Dhaawac shaqaale iyo dadka ag jooga</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it works -->
+    <section id="how" class="py-20 px-6 max-w-7xl mx-auto">
+        <div class="max-w-2xl mb-12 space-y-3">
+            <h2 id="cmsHowTitle" class="text-3xl lg:text-4xl font-extrabold">Caymis hel <span class="azure-text">saddex tallaabo</span> gudahood</h2>
+            <p id="cmsHowSubtitle" class="text-neutral-400 text-sm lg:text-base">Warqado badan ma jiraan. Dhammaan waxaa la sameeyaa online.</p>
+        </div>
+        <div id="cmsHowGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
+            <div class="bg-neutral-900/60 border border-neutral-800 rounded-3xl p-8">
+                <div class="w-11 h-11 rounded-full azure-gradient flex items-center justify-center font-black mb-5">1</div>
+                <h3 class="font-bold text-lg mb-2">Dooro caymiska</h3>
+                <p class="text-neutral-400 text-sm leading-relaxed">Dooro nooca aad rabto iyo cadadka magdhowga ee kuu habboon.</p>
+            </div>
+            <div class="bg-neutral-900/60 border border-neutral-800 rounded-3xl p-8">
+                <div class="w-11 h-11 rounded-full azure-gradient flex items-center justify-center font-black mb-5">2</div>
+                <h3 class="font-bold text-lg mb-2">Buuxi foomka</h3>
+                <p class="text-neutral-400 text-sm leading-relaxed">Geli magacaaga iyo email-kaaga. Xogtaada si ammaan ah ayaa loo kaydiyaa.</p>
+            </div>
+            <div class="bg-neutral-900/60 border border-neutral-800 rounded-3xl p-8">
+                <div class="w-11 h-11 rounded-full azure-gradient flex items-center justify-center font-black mb-5">3</div>
+                <h3 class="font-bold text-lg mb-2">Waan ku xiriiraynaa</h3>
+                <p class="text-neutral-400 text-sm leading-relaxed">Kooxdayadu waxay dib u eegaysaa codsigaaga, waxayna kuu xaqiijinaysaa caymiskaaga.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section id="why-us" class="py-20 px-6 bg-neutral-900/40 border-y border-neutral-800/60">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6">
+                <h2 id="cmsWhyTitle" class="text-3xl lg:text-4xl font-extrabold">Maxaad Noogu <span class="azure-text">Doorataa Anaga?</span></h2>
+                <p id="cmsWhySubtitle" class="text-neutral-400 text-sm lg:text-base leading-relaxed">Waxaan si dhow ula shaqaynaa macaamiisheena, si caymiska aan bixinno u daboolo baahiyahooda dhabta ah.</p>
+                <div id="cmsWhyItems" class="space-y-4">
+                    <div class="flex items-start space-x-4 bg-neutral-900/60 border border-neutral-800 p-4 rounded-2xl">
+                        <div class="w-8 h-8 shrink-0 rounded-lg bg-blue-500/10 text-blue-400 flex items-center justify-center font-bold">✓</div>
+                        <div>
+                            <h4 class="font-bold text-sm">La tashi khubaro ah</h4>
+                            <p class="text-neutral-400 text-xs mt-1 leading-relaxed">Khubaro caymis oo kuu sharxaya waxa lagu daboolay iyo waxa aan lagu daboolin, si cad.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4 bg-neutral-900/60 border border-neutral-800 p-4 rounded-2xl">
+                        <div class="w-8 h-8 shrink-0 rounded-lg bg-blue-500/10 text-blue-400 flex items-center justify-center font-bold">✓</div>
+                        <div>
+                            <h4 class="font-bold text-sm">Magdhow degdeg ah</h4>
+                            <p class="text-neutral-400 text-xs mt-1 leading-relaxed">Nidaam fudud oo kuu sahlaya inaad xaqaaga si degdeg ah u hesho.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4 bg-neutral-900/60 border border-neutral-800 p-4 rounded-2xl">
+                        <div class="w-8 h-8 shrink-0 rounded-lg bg-blue-500/10 text-blue-400 flex items-center justify-center font-bold">✓</div>
+                        <div>
+                            <h4 class="font-bold text-sm">Qiimo cad, qarsoodi ma jiro</h4>
+                            <p class="text-neutral-400 text-xs mt-1 leading-relaxed">Waxaad hubisaa qiimaha bishii iyo magdhowga ka hor intaanad dalbin.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-neutral-900 border border-neutral-800 p-8 rounded-3xl">
+                <div class="grid grid-cols-2 gap-6 text-center">
+                    <div class="bg-neutral-950 p-6 rounded-2xl border border-neutral-800">
+                        <h3 class="text-3xl font-black azure-text mb-1" data-cms="stat_customers">3000+</h3>
+                        <p class="text-xs text-neutral-400">Macaamiisha ku qanacsan</p>
+                    </div>
+                    <div class="bg-neutral-950 p-6 rounded-2xl border border-neutral-800">
+                        <h3 class="text-3xl font-black azure-text mb-1" data-cms="stat_satisfaction">98%</h3>
+                        <p class="text-xs text-neutral-400">Guusha adeegga</p>
+                    </div>
+                    <div class="bg-neutral-950 p-6 rounded-2xl border border-neutral-800">
+                        <h3 class="text-3xl font-black azure-text mb-1" data-cms="stat_types">5</h3>
+                        <p class="text-xs text-neutral-400">Noocyo caymis ah</p>
+                    </div>
+                    <div class="bg-neutral-950 p-6 rounded-2xl border border-neutral-800">
+                        <h3 class="text-3xl font-black azure-text mb-1" data-cms="stat_support">24/7</h3>
+                        <p class="text-xs text-neutral-400">Codsi online ah</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="py-20 px-6 max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+            <h2 id="cmsPricingTitle" class="text-3xl lg:text-4xl font-extrabold">Qiimo <span class="azure-text">Fudud oo Cad</span></h2>
+            <p id="cmsPricingSubtitle" class="text-neutral-400 text-sm lg:text-base">Dooro xirmada kuu qalanta. Foomka waxaa laguu buuxinayaa, waadna beddeli kartaa.</p>
+        </div>
+        <div id="cmsPricingGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+            <div class="bg-neutral-900 border border-neutral-800 rounded-3xl p-8 flex flex-col">
+                <h3 class="font-bold text-lg">Aasaasi</h3>
+                <p class="text-neutral-400 text-xs mt-1">Waxa lagama maarmaanka ah</p>
+                <p class="mt-6"><span class="text-4xl font-black" data-plan-price="1">$25</span><span class="text-neutral-400 text-sm"> / bishii</span></p>
+                <ul class="mt-6 space-y-3 text-sm text-neutral-300 flex-1">
+                    <li class="flex gap-3"><span class="text-blue-400">✓</span> Magdhow ilaa $5,000</li>
+                    <li class="flex gap-3"><span class="text-blue-400">✓</span> Taageero maalmaha shaqada</li>
+                    <li class="flex gap-3"><span class="text-blue-400">✓</span> Codsi online ah</li>
+                </ul>
+                <button type="button" data-premium="25" data-coverage="5000" class="plan mt-8 w-full py-3 rounded-xl border border-neutral-700 hover:border-blue-400 font-bold text-sm transition">Dooro Aasaasi</button>
+            </div>
+            <div class="relative bg-neutral-900 border-2 border-blue-500/60 rounded-3xl p-8 flex flex-col shadow-xl shadow-blue-500/10">
+                <span class="absolute -top-3 left-8 px-3 py-1 rounded-full text-[11px] font-bold azure-gradient">Ugu badan la doortay</span>
+                <h3 class="font-bold text-lg">Caadi</h3>
+                <p class="text-neutral-400 text-xs mt-1">Ku habboon dadka intooda badan</p>
+                <p class="mt-6"><span class="text-4xl font-black" data-plan-price="2">$50</span><span class="text-neutral-400 text-sm"> / bishii</span></p>
+                <ul class="mt-6 space-y-3 text-sm text-neutral-300 flex-1">
+                    <li class="flex gap-3"><span class="text-blue-400">✓</span> Magdhow ilaa $10,000</li>
+                    <li class="flex gap-3"><span class="text-blue-400">✓</span> Taageero toddobaadka oo dhan</li>
+                    <li class="flex gap-3"><span class="text-blue-400">✓</span> Mudnaan magdhow</li>
+                </ul>
+                <button type="button" data-premium="50" data-coverage="10000" class="plan mt-8 w-full py-3 rounded-xl azure-gradient font-bold text-sm hover:opacity-90 transition">Dooro Caadi</button>
+            </div>
+            <div class="bg-neutral-900 border border-neutral-800 rounded-3xl p-8 flex flex-col">
+                <h3 class="font-bold text-lg">Buuxda</h3>
+                <p class="text-neutral-400 text-xs mt-1">Ganacsiyada iyo qoysaska waaweyn</p>
+                <p class="mt-6"><span class="text-4xl font-black" data-plan-price="3">$120</span><span class="text-neutral-400 text-sm"> / bishii</span></p>
+                <ul class="mt-6 space-y-3 text-sm text-neutral-300 flex-1">
+                    <li class="flex gap-3"><span class="text-blue-400">✓</span> Magdhow ilaa $30,000</li>
+                    <li class="flex gap-3"><span class="text-blue-400">✓</span> Taageero mudnaan leh</li>
+                    <li class="flex gap-3"><span class="text-blue-400">✓</span> Magdhow aad u degdeg ah</li>
+                </ul>
+                <button type="button" data-premium="120" data-coverage="30000" class="plan mt-8 w-full py-3 rounded-xl border border-neutral-700 hover:border-blue-400 font-bold text-sm transition">Dooro Buuxda</button>
+            </div>
+        </div>
+        <p class="text-center text-xs text-neutral-500 mt-6">Qiimayaashu waa tusaale. Qiimaha ugu dambeeya waxaa lagu go'aamiyaa nooca caymiska iyo khatarta.</p>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-20 px-6 bg-neutral-900/50 border-y border-neutral-800/60">
+        <div class="max-w-7xl mx-auto">
+            <h2 id="cmsTestimonialsTitle" class="text-3xl lg:text-4xl font-extrabold text-center mb-12">Waxay Macaamiishu <span class="azure-text">Naga Yidhaahdaan</span></h2>
+            <div id="cmsTestimonialsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <figure class="bg-neutral-900 border border-neutral-800 rounded-3xl p-7">
+                    <blockquote class="text-sm text-neutral-300 leading-relaxed">"Gaarigaygu shil buu galay, maalmo gudahood ayaa la i magdhabay. Wax dhib ah ma jirin."</blockquote>
+                    <figcaption class="mt-5 flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full azure-gradient flex items-center justify-center text-xs font-bold">C</div>
+                        <div><p class="text-sm font-bold">Cabdi Maxamed</p><p class="text-xs text-neutral-500">Mulkiilaha gaari</p></div>
+                    </figcaption>
+                </figure>
+                <figure class="bg-neutral-900 border border-neutral-800 rounded-3xl p-7">
+                    <blockquote class="text-sm text-neutral-300 leading-relaxed">"Dukaankayga gaaska waan ku caymiyay. Hadda xaaladaha degdegga ah ma ii cabsi galiyaan."</blockquote>
+                    <figcaption class="mt-5 flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-orange-500 text-neutral-950 flex items-center justify-center text-xs font-bold">H</div>
+                        <div><p class="text-sm font-bold">Xaawo Axmed</p><p class="text-xs text-neutral-500">Iibiyaha gaaska</p></div>
+                    </figcaption>
+                </figure>
+                <figure class="bg-neutral-900 border border-neutral-800 rounded-3xl p-7">
+                    <blockquote class="text-sm text-neutral-300 leading-relaxed">"Foomka waxaan ku buuxiyay in yar. Qiimaha iyo magdhowga si cad ayaa loo sharaxay."</blockquote>
+                    <figcaption class="mt-5 flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full azure-gradient flex items-center justify-center text-xs font-bold">M</div>
+                        <div><p class="text-sm font-bold">Maryan Cali</p><p class="text-xs text-neutral-500">Macmiilka caafimaadka</p></div>
+                    </figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-20 px-6 max-w-3xl mx-auto">
+        <h2 id="cmsFaqTitle" class="text-3xl lg:text-4xl font-extrabold text-center mb-10">Su'aalaha <span class="azure-text">Inta Badan La Weydiiyo</span></h2>
+        <div id="cmsFaqList" class="space-y-3">
+            <details class="bg-neutral-900 border border-neutral-800 rounded-2xl p-5">
+                <summary class="flex items-center justify-between cursor-pointer font-bold text-sm">Sidee u codsadaa caymis?<span class="chev text-blue-400">⌄</span></summary>
+                <p class="text-neutral-400 text-sm mt-3 leading-relaxed">Hoos u dhaaf foomka, dooro nooca caymiska, geli magacaaga iyo email-kaaga, kadibna gudbi codsiga.</p>
+            </details>
+            <details class="bg-neutral-900 border border-neutral-800 rounded-2xl p-5">
+                <summary class="flex items-center justify-between cursor-pointer font-bold text-sm">Caymiska gaaska yaa qaadan kara?<span class="chev text-blue-400">⌄</span></summary>
+                <p class="text-neutral-400 text-sm mt-3 leading-relaxed">Goobaha iibiya gaaska, bakhaarada, gawaarida qaada silinderada, makhaayadaha iyo guryaha isticmaala gaaska.</p>
+            </details>
+            <details class="bg-neutral-900 border border-neutral-800 rounded-2xl p-5">
+                <summary class="flex items-center justify-between cursor-pointer font-bold text-sm">Intee ayay qaadataa magdhowga?<span class="chev text-blue-400">⌄</span></summary>
+                <p class="text-neutral-400 text-sm mt-3 leading-relaxed">Waxay ku xirantahay nooca dhacdada iyo dukumentiyada la helo. Ujeedkayagu waa inaan si degdeg ah kuu xaliyo.</p>
+            </details>
+            <details class="bg-neutral-900 border border-neutral-800 rounded-2xl p-5">
+                <summary class="flex items-center justify-between cursor-pointer font-bold text-sm">Qiimaha bishii ma beddeli karaa?<span class="chev text-blue-400">⌄</span></summary>
+                <p class="text-neutral-400 text-sm mt-3 leading-relaxed">Haa. Foomka waad wax ka beddeli kartaa kahor intaadan gudbin, kooxdayaduna waa ku la socodsiinaysaa qiimaha ugu dambeeya.</p>
+            </details>
+        </div>
+    </section>
+
+    <!-- Application Form Section -->
+    <section id="apply" class="py-20 bg-neutral-900/40 border-t border-neutral-800 px-6">
+        <div class="max-w-3xl mx-auto bg-neutral-900 border border-neutral-800 p-8 lg:p-12 rounded-3xl shadow-2xl">
+            <div class="text-center mb-8 space-y-2">
+                <h2 class="text-2xl lg:text-3xl font-extrabold">Codso <span class="azure-text">Caymiska Hadda</span></h2>
+                <p class="text-neutral-400 text-sm">Buuxi foomkan, xogtaaduna si toos ah ayay ugu gelaysaa nidaamka.</p>
+            </div>
+
+            <form id="insuranceForm" class="space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="name" class="block text-xs font-semibold text-neutral-300 mb-2">Magacaaga oo saddexan</label>
+                        <input type="text" id="name" required placeholder="Tusaale: Asma Mohamed"
+                            class="w-full px-4 py-3 rounded-xl bg-neutral-950 border border-neutral-800 text-white text-sm focus:border-blue-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label for="email" class="block text-xs font-semibold text-neutral-300 mb-2">Email-kaaga</label>
+                        <input type="email" id="email" required placeholder="asma@example.com"
+                            class="w-full px-4 py-3 rounded-xl bg-neutral-950 border border-neutral-800 text-white text-sm focus:border-blue-500 focus:outline-none">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="phone" class="block text-xs font-semibold text-neutral-300 mb-2">Lambarka Telefoonka</label>
+                        <input type="tel" id="phone" placeholder="+252 61 000 0000"
+                            class="w-full px-4 py-3 rounded-xl bg-neutral-950 border border-neutral-800 text-white text-sm focus:border-blue-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label for="policy_type" class="block text-xs font-semibold text-neutral-300 mb-2">Nooca Caymiska</label>
+                        <select id="policy_type" required
+                            class="w-full px-4 py-3 rounded-xl bg-neutral-950 border border-neutral-800 text-white text-sm focus:border-blue-500 focus:outline-none">
+                            <option value="Caafimaad">🏥 Caymiska Caafimaadka</option>
+                            <option value="Business">🏢 Caymiska Business-ka</option>
+                            <option value="Gawaarida">🚗 Caymiska Gawaarida</option>
+                            <option value="Bajaajta">🛺 Caymiska Bajaajta</option>
+                            <option value="Gaas">🔥 Caymiska Gaaska</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="premium_amount" class="block text-xs font-semibold text-neutral-300 mb-2">Qiimaha Bishii ($)</label>
+                        <input type="number" id="premium_amount" value="50" min="5" required
+                            class="w-full px-4 py-3 rounded-xl bg-neutral-950 border border-neutral-800 text-white text-sm focus:border-blue-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label for="coverage_amount" class="block text-xs font-semibold text-neutral-300 mb-2">Cadadka Magdhowga ($)</label>
+                        <input type="number" id="coverage_amount" value="10000" min="500" required
+                            class="w-full px-4 py-3 rounded-xl bg-neutral-950 border border-neutral-800 text-white text-sm focus:border-blue-500 focus:outline-none">
+                    </div>
+                </div>
+
+                <div id="typeFields" class="hidden grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+
+                <div id="applyMsg" class="hidden p-4 rounded-xl text-xs font-semibold"></div>
+
+                <button type="submit" class="w-full py-4 rounded-2xl azure-gradient font-extrabold text-sm shadow-lg shadow-blue-500/20 hover:opacity-90 transition">
+                    Gudbi Codsiga Caymiska
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Contact & Payment Section (EVC Plus, Sahal, Zaad, eDahab, Premier Wallet, Mastercard) -->
+    <section id="contact-payment" class="py-20 px-6 max-w-7xl mx-auto border-t border-neutral-800">
+        <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+            <h2 id="cmsContactTitle" class="text-3xl lg:text-4xl font-extrabold">Xiriirka &amp; <span class="azure-text">Taageerada</span></h2>
+            <p id="cmsContactSubtitle" class="text-neutral-400 text-sm lg:text-base">Nala soo xiriir haddaad su'aal qabto ama caawimaad u baahan tahay. Kooxdayada ayaa kula soo xiriiraysa si dhakhso ah.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Contact Info & Message Box (5 cols) -->
+            <div class="lg:col-span-12 space-y-6">
+                <div class="bg-neutral-900 border border-neutral-800 rounded-3xl p-7 space-y-4">
+                    <h3 class="text-lg font-extrabold">Xogta Xiriirka</h3>
+                    <div class="space-y-3 text-sm text-neutral-300">
+                        <p><span class="text-neutral-500 text-xs block">Telefoon:</span> <span id="cmsPhone" class="font-bold">+252 61 429 9319</span></p>
+                        <p><span class="text-neutral-500 text-xs block">Email:</span> <span id="cmsEmail" class="font-bold">azmamohamed47@gmail.com</span></p>
+                        <p><span class="text-neutral-500 text-xs block">Xafiiska:</span> <span id="cmsAddress" class="font-bold">KM4, Muqdisho, Soomaaliya</span></p>
+                    </div>
+                    <div class="pt-2">
+                        <a id="waContactBtn" href="https://wa.me/252614299319?text=Salaan%20Amaan%20Insurance%2C%20waxaan%20u%20baahanahay%20caawimaad." target="_blank" rel="noopener"
+                            class="w-full py-3 px-4 rounded-xl border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 font-bold text-xs transition flex items-center justify-center gap-2">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5A8.5 8.5 0 1 1 21 11.5z"/></svg>
+                            <span>Nagala Soo Xiriir WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="bg-neutral-900 border border-neutral-800 rounded-3xl p-7">
+                    <h3 class="text-lg font-extrabold mb-1">Nala Soo Xiriir • Fariin Noo Dir</h3>
+                    <p class="text-xs text-neutral-400 mb-4">Su'aal ama caawimaad ma u baahan tahay? Fariintaadu si toos ah ayay u gaaraysaa Customer Support Dashboard-ka.</p>
+
+                    <form id="contactForm" class="space-y-3.5">
+                        <input id="msgName" type="text" required placeholder="Magacaaga Buuxa (Full Name)"
+                            class="w-full px-4 py-2.5 rounded-xl bg-neutral-950 border border-neutral-800 text-sm text-white focus:border-blue-500 focus:outline-none">
+                        <input id="msgEmail" type="email" required placeholder="Email-kaaga"
+                            class="w-full px-4 py-2.5 rounded-xl bg-neutral-950 border border-neutral-800 text-sm text-white focus:border-blue-500 focus:outline-none">
+                        <input id="msgPhone" type="tel" required placeholder="Lambarka Telefoonka / WhatsApp (Tusaale: 061 429 9319)"
+                            class="w-full px-4 py-2.5 rounded-xl bg-neutral-950 border border-neutral-800 text-sm text-white focus:border-blue-500 focus:outline-none">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <select id="msgType" class="w-full px-4 py-2.5 rounded-xl bg-neutral-950 border border-neutral-800 text-sm text-white focus:border-blue-500 focus:outline-none">
+                                <option value="Guud">Qeybta Guud</option>
+                                <option value="Caafimaad">Caafimaad</option>
+                                <option value="Business">Business</option>
+                                <option value="Gawaarida">Gawaarida</option>
+                                <option value="Bajaajta">Bajaajta</option>
+                                <option value="Gaas">Gaas</option>
+                            </select>
+                            <input id="msgSubject" type="text" required placeholder="Cinwaanka (Subject)"
+                                class="w-full px-4 py-2.5 rounded-xl bg-neutral-950 border border-neutral-800 text-sm text-white focus:border-blue-500 focus:outline-none">
+                        </div>
+                        <textarea id="msgText" rows="3" required placeholder="Qor fariintaada..."
+                            class="w-full px-4 py-2.5 rounded-xl bg-neutral-950 border border-neutral-800 text-sm text-white focus:border-blue-500 focus:outline-none"></textarea>
+                        <div id="contactStatus" class="hidden p-3 rounded-xl text-xs font-semibold"></div>
+                        <button id="contactSubmitBtn" type="submit" class="w-full py-3 rounded-xl border border-blue-500/40 bg-blue-500/10 hover:bg-blue-500/20 text-blue-300 font-bold text-xs transition disabled:opacity-60">
+                            Dir Fariinta
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="border-t border-neutral-900 py-8 px-6 text-center text-xs text-neutral-500 space-y-3">
+        <div id="cmsSocialLinks" class="hidden flex flex-wrap justify-center gap-4 text-xs font-semibold text-neutral-400"></div>
+        <p id="cmsFooterText" class="hidden text-neutral-400 max-w-xl mx-auto"></p>
+        <p id="cmsCopyright">2026 Amaan Insurance. Xuquuqda oo dhan waa la dhowray.</p>
+    </footer>
+
+    <script>
+        const isLocalDevAltPort = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') && window.location.port && window.location.port !== '5000';
+        const API = window.API_BASE || ((window.location.protocol.startsWith('http') && !isLocalDevAltPort) ? '/api' : 'http://localhost:5000/api');
+
+        // ===== Khaanado gaar ah nooc kasta (laga soo qaado server-ka: /api/type-fields) =====
+        const TYPE_ICON = { Caafimaad: '🏥', Business: '🏢', Gawaarida: '🚗', Bajaajta: '🛺', Gaas: '🔥' };
+        const FIELD_CLS = 'w-full px-4 py-3 rounded-xl bg-neutral-950 border border-neutral-800 text-white text-sm focus:border-blue-500 focus:outline-none';
+        let TYPE_FIELDS = {};
+        const escHtml = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+        function renderTypeFields() {
+            const box = document.getElementById('typeFields');
+            const type = document.getElementById('policy_type')?.value;
+            const list = TYPE_FIELDS[type] || [];
+            if (!box) return;
+            if (!list.length) { box.classList.add('hidden'); box.innerHTML = ''; return; }
+            box.innerHTML = `<p class="md:col-span-2 text-xs font-semibold text-blue-400">${TYPE_ICON[type] || ''} Xogta ${escHtml(type)} (ikhtiyaari)</p>` +
+                list.map(f => {
+                    const id = 'tf_' + f.key, wide = f.type === 'textarea' ? 'md:col-span-2' : '';
+                    let ctl;
+                    if (f.type === 'select') ctl = `<select id="${id}" data-detail="${f.key}" class="${FIELD_CLS}"><option value="">—</option>${(f.options || []).map(o => `<option value="${escHtml(o)}">${escHtml(o)}</option>`).join('')}</select>`;
+                    else if (f.type === 'textarea') ctl = `<textarea id="${id}" data-detail="${f.key}" rows="3" class="${FIELD_CLS}"></textarea>`;
+                    else ctl = `<input id="${id}" data-detail="${f.key}" type="${f.type || 'text'}" class="${FIELD_CLS}">`;
+                    return `<div class="${wide}"><label for="${id}" class="block text-xs font-semibold text-neutral-300 mb-2">${escHtml(f.label)}</label>${ctl}</div>`;
+                }).join('');
+            box.classList.remove('hidden');
+        }
+        function collectDetails() {
+            const d = {};
+            document.querySelectorAll('#typeFields [data-detail]').forEach(el => { if (el.value.trim()) d[el.dataset.detail] = el.value.trim(); });
+            return d;
+        }
+        fetch(API + '/type-fields').then(r => r.json()).then(j => { TYPE_FIELDS = j.types || {}; renderTypeFields(); }).catch(() => { });
+        document.getElementById('policy_type')?.addEventListener('change', renderTypeFields);
+        document.getElementById('insuranceForm')?.addEventListener('reset', () => setTimeout(renderTypeFields, 0));
+
+        // Submit Insurance Application Form
+        document.getElementById('insuranceForm')?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const form = e.target;
+            const box = document.getElementById('applyMsg');
+            const btn = form.querySelector('button[type="submit"]');
+            if (btn && btn.disabled) return;
+
+            const payload = {
+                name: document.getElementById('name')?.value.trim() || '',
+                email: document.getElementById('email')?.value.trim() || '',
+                phone: document.getElementById('phone')?.value.trim() || '',
+                policy_type: document.getElementById('policy_type')?.value || 'Caafimaad',
+                premium_amount: Number(document.getElementById('premium_amount')?.value || 0),
+                coverage_amount: Number(document.getElementById('coverage_amount')?.value || 0),
+                details: collectDetails()
+            };
+
+            const origText = btn ? btn.textContent : '';
+            if (btn) { btn.disabled = true; btn.textContent = 'Waa la gudbinayaa...'; }
+            try {
+                const r = await fetch(API + '/policies', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const resJson = await r.json().catch(() => ({}));
+                if (!r.ok) throw new Error(resJson.error || 'Codsiga lama gudbin karo.');
+                if (box) {
+                    box.className = 'p-4 rounded-xl text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40';
+                    box.textContent = `✅ Codsigaaga (#${resJson.id || 'cusub'}) si guul ah ayaa loo diiwaangeliyay! Kooxdayada ayaa dhakhso kula soo xiriiraysa.`;
+                    box.classList.remove('hidden');
+                }
+                form.reset();
+                renderTypeFields();
+            } catch (err) {
+                if (box) {
+                    box.className = 'p-4 rounded-xl text-xs font-semibold bg-red-500/15 text-red-300 border border-red-500/40';
+                    const isNetErr = String(err.message || '').toLowerCase().includes('fetch') || err.name === 'TypeError';
+                    box.textContent = isNetErr
+                        ? '❌ Server-ka lama xiriiri karo. Fadlan hubi in backend-ku shaqaynayo.'
+                        : ('❌ ' + (err.message || 'Codsiga lama gudbin karo.'));
+                    box.classList.remove('hidden');
+                }
+            } finally {
+                if (btn) { btn.disabled = false; btn.textContent = origText || 'Gudbi Codsiga Caymiska'; }
+            }
+        });
+
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        menuBtn?.addEventListener('click', () => {
+            const open = mobileMenu.classList.toggle('hidden');
+            menuBtn.setAttribute('aria-expanded', String(!open));
+        });
+
+        // Quick policy picker & pricing buttons (delegated so CMS updates work seamlessly)
+        document.addEventListener('click', e => {
+            const pick = e.target.closest('.pick');
+            if (pick) {
+                const pol = pick.getAttribute('data-policy');
+                const sel = document.getElementById('policy_type');
+                if (sel && pol) { sel.value = pol; renderTypeFields(); }
+                document.getElementById('apply')?.scrollIntoView({ behavior: 'smooth' });
+                return;
+            }
+            const plan = e.target.closest('.plan');
+            if (plan) {
+                const prem = plan.getAttribute('data-premium');
+                const cov = plan.getAttribute('data-coverage');
+                if (prem) {
+                    document.getElementById('premium_amount').value = prem;
+                }
+                if (cov) document.getElementById('coverage_amount').value = cov;
+                document.getElementById('apply')?.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+
+
+
+        // Submit Contact Message
+        let contactPendingKey = null;
+        document.getElementById('contactForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const box = document.getElementById('contactStatus');
+            const btn = document.getElementById('contactSubmitBtn');
+            if (btn.disabled) return;
+            if (!contactPendingKey) {
+                contactPendingKey = 'web-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+            }
+            const payload = {
+                name: document.getElementById('msgName').value.trim(),
+                email: document.getElementById('msgEmail').value.trim(),
+                phone: document.getElementById('msgPhone').value.trim(),
+                policy_type: document.getElementById('msgType').value,
+                subject: document.getElementById('msgSubject').value.trim(),
+                message: document.getElementById('msgText').value.trim(),
+                idempotency_key: contactPendingKey
+            };
+            btn.disabled = true;
+            btn.textContent = 'Waa la dirayaa...';
+            try {
+                let r = await fetch(API + '/support/contact', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                }).catch(async () => {
+                    if (API === '/api') throw new Error('Network error');
+                    return await fetch('/api/support/contact', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                });
+
+                if (!r.ok) {
+                    // Fallback to /api/messages if /support/contact failed
+                    const r2 = await fetch(API + '/messages', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    }).catch(() => null);
+                    if (r2 && r2.ok) r = r2;
+                }
+
+                const resJson = await r.json().catch(() => ({}));
+                if (!r.ok) throw new Error(resJson.error || 'Fariinta lama diri karo.');
+                box.className = 'p-3 rounded-xl text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40';
+                box.textContent = resJson.duplicate
+                    ? '✅ Fariintaan horey ayaa loo diray (waa la diiwaangeliyay).'
+                    : '✅ Fariintaada si guul ah ayaa loo diray! Kooxdayada taageerada ayaa kula soo xiriiraysa.';
+                box.classList.remove('hidden');
+                contactPendingKey = null;
+                e.target.reset();
+            } catch (err) {
+                box.className = 'p-3 rounded-xl text-xs font-semibold bg-red-500/15 text-red-300 border border-red-500/40';
+                const isNetErr = String(err.message || '').toLowerCase().includes('fetch') || err.name === 'TypeError';
+                box.textContent = isNetErr
+                    ? '❌ Server-ka lama xiriiri karo (Backend offline). Fadlan hubi in Node.js backend uu shaqaynayo http://localhost:5000 (npm start ama node server.js).'
+                    : ('❌ ' + (err.message || 'Fariinta lama diri karo.'));
+                box.classList.remove('hidden');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Dir Fariinta';
+            }
+        });
+
+        // Load public support config (WhatsApp contact link)
+        (async function loadSupportConfig() {
+            try {
+                const r = await fetch(API + '/support/public-config');
+                if (!r.ok) return;
+                const cfg = await r.json();
+                const waBtn = document.getElementById('waContactBtn');
+                if (waBtn && cfg.whatsapp_wa_link) waBtn.href = cfg.whatsapp_wa_link;
+            } catch {}
+        })();
+
+        // Load CMS settings from backend if available
+        (async function loadCMS() {
+            try {
+                const r = await fetch(API + '/site-settings');
+                if (!r.ok) return;
+                const s = await r.json();
+                if (!s) return;
+                const c = (s.cms_data && typeof s.cms_data === 'object') ? s.cms_data : {};
+
+                // Branding & General
+                if (c.company_name) {
+                    const parts = String(c.company_name).trim().split(/\s+/);
+                    const last = parts.length > 1 ? parts.pop() : '';
+                    const first = parts.join(' ');
+                    const brandEl = document.getElementById('cmsBrandText');
+                    if (brandEl) brandEl.innerHTML = `${escHtml(first)}${last ? ` <span class="azure-text">${escHtml(last)}</span>` : ''}`;
+                    document.title = `${c.company_name} | Caymis Caafimaad, Gaari, Bajaaj, Ganacsi iyo Gaas`;
+                }
+                if (c.company_description) {
+                    const md = document.querySelector('meta[name="description"]');
+                    if (md) md.setAttribute('content', c.company_description);
+                }
+                if (c.logo_url) {
+                    const lb = document.getElementById('cmsLogoBox');
+                    if (lb) lb.innerHTML = `<img src="${escHtml(c.logo_url)}" alt="${escHtml(c.company_name || 'Amaan Insurance')}" class="w-full h-full object-cover">`;
+                }
+                if (c.favicon_url) {
+                    const fv = document.getElementById('cmsFavicon');
+                    if (fv) fv.href = c.favicon_url;
+                }
+
+                // Hero
+                if (s.hero_badge) { const b = document.getElementById('cmsHeroBadge'); b.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-400"></span>'; b.append(' ' + s.hero_badge); }
+                if (s.hero_title) document.getElementById('cmsHeroTitle').textContent = s.hero_title;
+                if (s.hero_highlight) document.getElementById('cmsHeroHighlight').textContent = s.hero_highlight;
+                if (s.hero_description) document.getElementById('cmsHeroDesc').textContent = s.hero_description;
+                if (c.hero_btn1_text) { const b1 = document.getElementById('cmsHeroBtn1'); if (b1) { b1.textContent = c.hero_btn1_text; if (c.hero_btn1_link) b1.href = c.hero_btn1_link; } }
+                if (c.hero_btn2_text) { const b2 = document.getElementById('cmsHeroBtn2'); if (b2) { b2.textContent = c.hero_btn2_text; if (c.hero_btn2_link) b2.href = c.hero_btn2_link; } }
+                if (c.hero_image_url) { const hi = document.getElementById('cmsHeroImage'); if (hi) hi.src = c.hero_image_url; }
+
+                // Services
+                if (c.services_title) document.getElementById('cmsServicesTitle').textContent = c.services_title;
+                if (c.services_subtitle) document.getElementById('cmsServicesSubtitle').textContent = c.services_subtitle;
+                if (Array.isArray(c.services) && c.services.length) {
+                    const grid = document.getElementById('cmsServicesGrid');
+                    if (grid) grid.innerHTML = c.services.map((sv, idx) => {
+                        const isGas = String(sv.policy || '').toLowerCase() === 'gaas' || idx === 4;
+                        if (isGas && sv.features && sv.features.length) {
+                            return `<div class="card-hover gas-card border p-8 rounded-3xl lg:col-span-2 relative overflow-hidden">
+                                <div class="absolute -right-10 -top-10 w-48 h-48 rounded-full bg-orange-500/10 blur-2xl"></div>
+                                <div class="relative grid grid-cols-1 md:grid-cols-5 gap-6 items-center">
+                                    <div class="md:col-span-3">
+                                        <div class="flex items-center gap-3 mb-5">
+                                            <div class="w-12 h-12 rounded-2xl bg-orange-500/15 text-orange-400 flex items-center justify-center text-xl">${escHtml(sv.icon || '🔥')}</div>
+                                            <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-orange-500/15 text-orange-300 border border-orange-500/30">${escHtml(sv.badge || 'Cusub')}</span>
+                                        </div>
+                                        <h3 class="text-xl font-extrabold mb-2">${escHtml(sv.title)}</h3>
+                                        <p class="text-neutral-300 text-sm leading-relaxed mb-5">${escHtml(sv.description)}</p>
+                                        <button type="button" data-policy="${escHtml(sv.policy || 'Gaas')}" class="pick px-6 py-3 rounded-xl bg-orange-500 hover:bg-orange-400 text-neutral-950 text-sm font-extrabold transition">${escHtml(sv.cta || 'Dalbo Caymiska')}</button>
+                                    </div>
+                                    <ul class="md:col-span-2 space-y-3 text-sm text-neutral-200">${sv.features.map(f => `<li class="flex gap-3"><span class="text-orange-400">✓</span> ${escHtml(f)}</li>`).join('')}</ul>
+                                </div></div>`;
+                        }
+                        return `<div class="card-hover bg-neutral-900 border border-neutral-800 p-8 rounded-3xl group flex flex-col">
+                            <div class="icon-box w-12 h-12 rounded-2xl bg-blue-500/10 text-blue-400 flex items-center justify-center text-xl mb-6">${escHtml(sv.icon || '🛡️')}</div>
+                            <h3 class="text-lg font-bold mb-2">${escHtml(sv.title)}</h3>
+                            <p class="text-neutral-400 text-sm leading-relaxed mb-5">${escHtml(sv.description)}</p>
+                            <button type="button" data-policy="${escHtml(sv.policy || 'Caafimaad')}" class="pick mt-auto self-start text-sm font-bold text-blue-400 hover:text-blue-300">${escHtml(sv.cta || 'Dalbo caymiskan →')}</button>
+                        </div>`;
+                    }).join('');
+                }
+
+                // How it works
+                if (c.how_title) document.getElementById('cmsHowTitle').textContent = c.how_title;
+                if (c.how_subtitle) document.getElementById('cmsHowSubtitle').textContent = c.how_subtitle;
+                if (Array.isArray(c.how_steps) && c.how_steps.length) {
+                    const hg = document.getElementById('cmsHowGrid');
+                    if (hg) hg.innerHTML = c.how_steps.map((st, i) => `
+                        <div class="bg-neutral-900/60 border border-neutral-800 rounded-3xl p-8">
+                            <div class="w-11 h-11 rounded-full azure-gradient flex items-center justify-center font-black mb-5">${i + 1}</div>
+                            <h3 class="font-bold text-lg mb-2">${escHtml(st.title)}</h3>
+                            <p class="text-neutral-400 text-sm leading-relaxed">${escHtml(st.description)}</p>
+                        </div>`).join('');
+                }
+
+                // Why Choose Us (About)
+                if (c.why_title) document.getElementById('cmsWhyTitle').textContent = c.why_title;
+                if (c.why_subtitle) document.getElementById('cmsWhySubtitle').textContent = c.why_subtitle;
+                if (Array.isArray(c.why_items) && c.why_items.length) {
+                    const wi = document.getElementById('cmsWhyItems');
+                    if (wi) wi.innerHTML = c.why_items.map(it => `
+                        <div class="flex items-start space-x-4 bg-neutral-900/60 border border-neutral-800 p-4 rounded-2xl">
+                            <div class="w-8 h-8 shrink-0 rounded-lg bg-blue-500/10 text-blue-400 flex items-center justify-center font-bold">✓</div>
+                            <div><h4 class="font-bold text-sm">${escHtml(it.title)}</h4><p class="text-neutral-400 text-xs mt-1 leading-relaxed">${escHtml(it.description)}</p></div>
+                        </div>`).join('');
+                }
+
+                // Pricing
+                if (c.pricing_title) document.getElementById('cmsPricingTitle').textContent = c.pricing_title;
+                if (c.pricing_subtitle) document.getElementById('cmsPricingSubtitle').textContent = c.pricing_subtitle;
+                if (Array.isArray(c.plans) && c.plans.length) {
+                    const pg = document.getElementById('cmsPricingGrid');
+                    if (pg) pg.innerHTML = c.plans.map((pl, idx) => {
+                        const feat = idx === 1;
+                        const price = Number(s['plan' + (idx + 1) + '_price']) || Number(pl.price) || 50;
+                        const cov = Number(pl.coverage) || 10000;
+                        const feats = Array.isArray(pl.features) ? pl.features : String(pl.features || '').split('\n').filter(Boolean);
+                        return `<div class="relative bg-neutral-900 ${feat ? 'border-2 border-blue-500/60 shadow-xl shadow-blue-500/10' : 'border border-neutral-800'} rounded-3xl p-8 flex flex-col">
+                            ${feat ? `<span class="absolute -top-3 left-8 px-3 py-1 rounded-full text-[11px] font-bold azure-gradient">${escHtml(pl.badge || 'Ugu badan la doortay')}</span>` : ''}
+                            <h3 class="font-bold text-lg">${escHtml(pl.name)}</h3>
+                            <p class="text-neutral-400 text-xs mt-1">${escHtml(pl.subtitle)}</p>
+                            <p class="mt-6"><span class="text-4xl font-black" data-plan-price="${idx + 1}">$${price}</span><span class="text-neutral-400 text-sm"> / bishii</span></p>
+                            <ul class="mt-6 space-y-3 text-sm text-neutral-300 flex-1">${feats.map(f => `<li class="flex gap-3"><span class="text-blue-400">✓</span> ${escHtml(f)}</li>`).join('')}</ul>
+                            <button type="button" data-premium="${price}" data-coverage="${cov}" class="plan mt-8 w-full py-3 rounded-xl ${feat ? 'azure-gradient hover:opacity-90' : 'border border-neutral-700 hover:border-blue-400'} font-bold text-sm transition">Dooro ${escHtml(pl.name)}</button>
+                        </div>`;
+                    }).join('');
+                }
+
+                // Testimonials
+                if (c.testimonials_title) document.getElementById('cmsTestimonialsTitle').textContent = c.testimonials_title;
+                if (Array.isArray(c.testimonials) && c.testimonials.length) {
+                    const tg = document.getElementById('cmsTestimonialsGrid');
+                    if (tg) tg.innerHTML = c.testimonials.map((t, i) => `
+                        <figure class="bg-neutral-900 border border-neutral-800 rounded-3xl p-7">
+                            <blockquote class="text-sm text-neutral-300 leading-relaxed">"${escHtml(t.quote)}"</blockquote>
+                            <figcaption class="mt-5 flex items-center gap-3">
+                                <div class="w-9 h-9 rounded-full ${i === 1 ? 'bg-orange-500 text-neutral-950' : 'azure-gradient'} flex items-center justify-center text-xs font-bold">${escHtml((t.name || 'M')[0].toUpperCase())}</div>
+                                <div><p class="text-sm font-bold">${escHtml(t.name)}</p><p class="text-xs text-neutral-500">${escHtml(t.role)}</p></div>
+                            </figcaption>
+                        </figure>`).join('');
+                }
+
+                // FAQ
+                if (c.faq_title) document.getElementById('cmsFaqTitle').textContent = c.faq_title;
+                if (Array.isArray(c.faqs) && c.faqs.length) {
+                    const fl = document.getElementById('cmsFaqList');
+                    if (fl) fl.innerHTML = c.faqs.map(f => `
+                        <details class="bg-neutral-900 border border-neutral-800 rounded-2xl p-5">
+                            <summary class="flex items-center justify-between cursor-pointer font-bold text-sm">${escHtml(f.q)}<span class="chev text-blue-400">⌄</span></summary>
+                            <p class="text-neutral-400 text-sm mt-3 leading-relaxed">${escHtml(f.a)}</p>
+                        </details>`).join('');
+                }
+
+                // Contact & Footer
+                if (c.contact_title) document.getElementById('cmsContactTitle').textContent = c.contact_title;
+                if (c.contact_subtitle) document.getElementById('cmsContactSubtitle').textContent = c.contact_subtitle;
+                if (s.contact_phone) document.getElementById('cmsPhone').textContent = s.contact_phone;
+                if (s.contact_email) document.getElementById('cmsEmail').textContent = s.contact_email;
+                if (s.contact_address) document.getElementById('cmsAddress').textContent = s.contact_address;
+
+                const socials = [
+                    ['Website', c.website_url],
+                    ['Facebook', c.social_facebook],
+                    ['Instagram', c.social_instagram],
+                    ['X / Twitter', c.social_twitter],
+                    ['LinkedIn', c.social_linkedin]
+                ].filter(([, url]) => url && /^https?:\/\//i.test(url));
+                const socEl = document.getElementById('cmsSocialLinks');
+                if (socEl && socials.length) {
+                    socEl.innerHTML = socials.map(([label, url]) => `<a href="${escHtml(url)}" target="_blank" rel="noopener" class="hover:text-blue-400 transition">${escHtml(label)}</a>`).join(' · ');
+                    socEl.classList.remove('hidden');
+                }
+                if (c.footer_text) {
+                    const ft = document.getElementById('cmsFooterText');
+                    if (ft) { ft.textContent = c.footer_text; ft.classList.remove('hidden'); }
+                }
+                if (c.copyright_text) {
+                    const cp = document.getElementById('cmsCopyright');
+                    if (cp) cp.textContent = c.copyright_text;
+                }
+
+                document.querySelectorAll('[data-cms]').forEach(el => { const v = s[el.dataset.cms] || c[el.dataset.cms]; if (v) el.textContent = v; });
+                [1, 2, 3].forEach(i => {
+                    const v = Number(s['plan' + i + '_price']);
+                    if (!(v > 0)) return;
+                    const sp = document.querySelector(`[data-plan-price="${i}"]`); if (sp) sp.textContent = '$' + v;
+                    const b = document.querySelectorAll('.plan')[i - 1]; if (b) b.setAttribute('data-premium', v);
+                });
+            } catch {}
+        })();
+    </script>
+</body>
+</html>
