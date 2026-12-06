@@ -2512,9 +2512,9 @@
             apply_title: f.apply_title || 'Codso Caymiska Hadda',
             apply_subtitle: f.apply_subtitle || 'Buuxi foomkan, xogtaaduna si toos ah ayay ugu gelaysaa nidaamka.',
             apply_name_label: f.apply_name_label || 'Magacaaga oo saddexan',
-            apply_name_placeholder: f.apply_name_placeholder || 'Tusaale: Asma Mohamed',
+            apply_name_placeholder: f.apply_name_placeholder || 'Geli magacaaga oo saddexan',
             apply_email_label: f.apply_email_label || 'Email-kaaga',
-            apply_email_placeholder: f.apply_email_placeholder || 'asma@example.com',
+            apply_email_placeholder: f.apply_email_placeholder || 'Geli email-kaaga',
             apply_phone_label: f.apply_phone_label || 'Lambarka Telefoonka',
             apply_phone_placeholder: f.apply_phone_placeholder || '+252 61 000 0000',
             apply_type_label: f.apply_type_label || 'Nooca Caymiska',
@@ -2586,7 +2586,7 @@
                                 ${fld('apply_submit_text', 'Qoraalka Badhanka Gudbinta', val.apply_submit_text)}
                                 <div class="sm:col-span-2">${fld('apply_subtitle', 'Tilmaanta Hoose ee Foomka', val.apply_subtitle)}</div>
                                 ${fld('apply_name_label', 'Label-ka Magaca', val.apply_name_label)}
-                                ${fld('apply_name_placeholder', 'Placeholder-ka Magaca (tusaale: Tusaale: Asma Mohamed)', val.apply_name_placeholder)}
+                                ${fld('apply_name_placeholder', 'Placeholder-ka Magaca', val.apply_name_placeholder)}
                                 ${fld('apply_email_label', 'Label-ka Email-ka', val.apply_email_label)}
                                 ${fld('apply_email_placeholder', 'Placeholder-ka Email-ka', val.apply_email_placeholder)}
                                 ${fld('apply_phone_label', 'Label-ka Telefoonka', val.apply_phone_label)}
