@@ -10,6 +10,7 @@ const jwt = require('jsonwebtoken');
 const whatsappService = require('./services/whatsappService');
 const emailService = require('./services/emailService');
 const supportService = require('./services/supportService');
+const testDataService = require('./services/testDataService');
 const createSupportRouter = require('./routes/support');
 const createPaymentsGatewayRouter = require('./routes/paymentsGateway');
 const createCustomersRouter = require('./routes/customers');
@@ -810,6 +811,24 @@ app.get('/api/activity', auth, async (req, res) => {
         `SELECT * FROM activity_log WHERE ($1::text IS NULL OR LOWER(policy_type) = LOWER($1))
          ORDER BY created_at DESC, id DESC LIMIT 200`, [scopeOf(req)]);
     res.json(r.rows);
+});
+
+// ===== SUPER ADMIN: DATABASE BACKUP & TEST DATA CLEANUP =====
+app.get('/api/admin/test-data/preview', auth, superOnly, async (req, res) => {
+    res.json(await testDataService.previewTestData(q));
+});
+
+app.get('/api/admin/backup', auth, superOnly, async (req, res) => {
+    const snapshot = await testDataService.exportBackupSnapshot(q);
+    const stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-');
+    res.setHeader('Content-Disposition', `attachment; filename="amaan-backup-${stamp}.json"`);
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.send(JSON.stringify(snapshot, null, 2));
+});
+
+app.post('/api/admin/test-data/cleanup', auth, superOnly, async (req, res) => {
+    const out = await testDataService.cleanupTestData(q, req.user);
+    res.json(out);
 });
 
 // ===== USERS (Maamule Guud keliya) =====

@@ -1931,17 +1931,88 @@
     function vActivity() {
         const rows = mine(S.activity);
         $('view').innerHTML = `
-            <div class="fade-in ${CARD} divide-y divide-neutral-800">
-                ${rows.length ? rows.map(a => `
-                    <div class="px-5 py-4 flex items-start gap-4">
-                        <span class="mt-1 w-2 h-2 rounded-full bg-blue-400 shrink-0"></span>
-                        <div class="min-w-0 flex-1">
-                            <p class="text-sm"><b>${esc(a.user_name || 'Macmiil')}</b> <span class="text-neutral-400">• ${esc(a.action)}</span> ${a.policy_type ? typeBadge(a.policy_type) : ''}</p>
-                            <p class="text-xs text-neutral-500 mt-0.5 break-words">${esc(a.details || '')}</p>
+            <div class="fade-in space-y-4">
+                ${!SCOPE && isSuper() ? `
+                    <div class="flex flex-wrap items-center justify-between gap-3 ${CARD} px-5 py-3.5">
+                        <div>
+                            <p class="text-sm font-bold">Maamulka Diiwaanka &amp; Nadiifinta Xogta Tijaabada</p>
+                            <p class="text-xs text-neutral-400">Soo deji database backup ama hubi oo nadiifi xogta tijaabada ah oo keliya.</p>
                         </div>
-                        <span class="text-xs text-neutral-500 whitespace-nowrap">${fmtDate(a.created_at)}</span>
-                    </div>`).join('') : '<p class="p-12 text-center text-sm text-neutral-500">Wax dhaqdhaqaaq ah ma jiraan.</p>'}
+                        <button type="button" data-act="testcleanup" class="${BTN_GHOST}">${ic(ICON.trash, 14)} Backup &amp; Test Data Cleanup</button>
+                    </div>` : ''}
+                <div class="${CARD} divide-y divide-neutral-800">
+                    ${rows.length ? rows.map(a => `
+                        <div class="px-5 py-4 flex items-start gap-4">
+                            <span class="mt-1 w-2 h-2 rounded-full bg-blue-400 shrink-0"></span>
+                            <div class="min-w-0 flex-1">
+                                <p class="text-sm"><b>${esc(a.user_name || 'Macmiil')}</b> <span class="text-neutral-400">• ${esc(a.action)}</span> ${a.policy_type ? typeBadge(a.policy_type) : ''}</p>
+                                <p class="text-xs text-neutral-500 mt-0.5 break-words">${esc(a.details || '')}</p>
+                            </div>
+                            <span class="text-xs text-neutral-500 whitespace-nowrap">${fmtDate(a.created_at)}</span>
+                        </div>`).join('') : '<p class="p-12 text-center text-sm text-neutral-500">Wax dhaqdhaqaaq ah ma jiraan.</p>'}
+                </div>
             </div>`;
+    }
+
+    async function openTestDataCleanupModal() {
+        const m = openModal(`
+            ${modalHead('Database Backup & Test Data Cleanup', 'Hubi xogta sample/demo/test-ka ah kahor intaadan tirtirin. Xogta macaamiisha dhabta ah lama taabanayo.')}
+            <div id="cleanupBody" class="p-6 space-y-4">
+                <p class="text-xs text-neutral-400">Waa la baarayaa dhammaan qaybaha database-ka...</p>
+            </div>
+        `);
+        const body = m.querySelector('#cleanupBody');
+        try {
+            const p = await api('/admin/test-data/preview');
+            const c = p.counts || {};
+            const items = [
+                ['Customers', c.customers],
+                ['Insurance Applications (Pending)', c.applications],
+                ['Policies (All Demo)', c.policies],
+                ['Claims', c.claims],
+                ['Payments', c.payments],
+                ['Customer Support Messages', c.messages],
+                ['Archived Messages', c.archived_messages],
+                ['Archived Payments', c.archived_payments]
+            ];
+            body.innerHTML = `
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                    ${items.map(([lbl, cnt]) => `
+                        <div class="bg-neutral-950 border border-neutral-800 rounded-xl p-3">
+                            <p class="text-[11px] text-neutral-400">${esc(lbl)}</p>
+                            <p class="text-lg font-extrabold mt-0.5 ${cnt ? 'text-amber-300' : 'text-emerald-400'}">${cnt || 0}</p>
+                        </div>`).join('')}
+                </div>
+                <p class="text-xs text-neutral-400">Wadarta records-ka tijaabada ah ee la helay (oo ay ku jiraan conversations/logs la xiriira): <b class="text-white">${p.total_records || 0}</b></p>
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-neutral-800">
+                    <button type="button" id="dlBackupBtn" class="${BTN_GHOST}">${ic(ICON.file, 14)} 1. Soo Deji Database Backup (JSON)</button>
+                    <button type="button" id="runCleanupBtn" ${p.total_records ? '' : 'disabled'} class="px-4 py-2.5 rounded-xl bg-red-500/20 text-red-300 hover:bg-red-500/30 border border-red-500/30 text-xs font-extrabold transition disabled:opacity-40">${ic(ICON.trash, 14)} 2. Nadiifi Test Data (${p.total_records || 0})</button>
+                </div>`;
+            body.querySelector('#dlBackupBtn').addEventListener('click', async () => {
+                try {
+                    const token = localStorage.getItem('amaan_token') || localStorage.getItem('amaanah_token');
+                    const res = await fetch(API + '/admin/backup', { headers: token ? { Authorization: 'Bearer ' + token } : {} });
+                    if (!res.ok) throw new Error('Backup lama samayn karo.');
+                    const blob = await res.blob();
+                    const a = document.createElement('a');
+                    a.href = URL.createObjectURL(blob);
+                    a.download = `amaan-backup-${new Date().toISOString().slice(0, 10)}.json`;
+                    a.click();
+                    toast('✅ Database backup waa la soo dejiyay.');
+                } catch (err) { toast(err.message, false); }
+            });
+            body.querySelector('#runCleanupBtn').addEventListener('click', async () => {
+                if (!window.confirm(`Ma hubtaa inaad nadiifiso ${p.total_records} records oo tijaabo/sample ah? Fadlan marka hore soo deji Backup.`)) return;
+                try {
+                    const out = await api('/admin/test-data/cleanup', { method: 'POST' });
+                    toast(`✅ Nadiifinta way dhammaatay (${out.total_deleted} records la tirtiray).`);
+                    m.close();
+                    await refreshAll();
+                } catch (err) { toast(err.message, false); }
+            });
+        } catch (err) {
+            body.innerHTML = `<p class="text-xs text-red-400">${esc(err.message)}</p>`;
+        }
     }
 
     // ---- Xubnaha Kooxda (admin keliya) ----
@@ -2410,6 +2481,294 @@
         $('saveCmsBtn').addEventListener('click', async () => {
             await saveCmsData();
         });
+    }
+
+    // ---- Website Content Management (Qoraallada Website-ka + Foomamka + Live Preview) ----
+    function vWebsiteContentMgmt() {
+        const s = S.settings || {};
+        const c = (s.cms_data && typeof s.cms_data === 'object') ? s.cms_data : {};
+        const f = (c.forms && typeof c.forms === 'object') ? c.forms : {};
+
+        const val = {
+            hero_badge: s.hero_badge || 'Dalabka online ah waa furan yahay maalin kasta',
+            hero_title: s.hero_title || 'Hadday wax kugu dhacaan,',
+            hero_highlight: s.hero_highlight || 'waan kuu taagan nahay.',
+            hero_description: s.hero_description || 'Caymiska caafimaadka, gaarigaaga, bajaajkaaga, ganacsigaaga iyo gaaska. Dooro mid, buuxi foomka, oo koontadaada waa la furayaa. Magdhowna si degdeg ah ayaa lagu siinayaa.',
+            hero_btn1_text: c.hero_btn1_text || 'Dalbo Hadda',
+            hero_btn2_text: c.hero_btn2_text || 'Eeg Adeegyada',
+            services_title: c.services_title || 'Noocyada Caymiska Aan Bixinno',
+            services_subtitle: c.services_subtitle || 'Dooro nooca ku habboon baahidaada. Mid walbaa wuxuu leeyahay qiimo iyo magdhow cad.',
+            pricing_title: c.pricing_title || 'Qiimo Fudud oo Cad',
+            pricing_subtitle: c.pricing_subtitle || 'Dooro xirmada kuu qalanta. Foomka waxaa laguu buuxinayaa, waadna beddeli kartaa.',
+            contact_title: c.contact_title || 'Xiriirka & Taageerada',
+            contact_subtitle: c.contact_subtitle || 'Nala soo xiriir haddaad su\'aal qabto ama caawimaad u baahan tahay. Kooxdayada ayaa kula soo xiriiraysa si dhakhso ah.',
+            contact_phone: s.contact_phone || '+252 61 429 9319',
+            whatsapp_number: s.whatsapp_number || '+252 61 429 9319',
+            contact_email: s.contact_email || 'azmamohamed47@gmail.com',
+            contact_address: s.contact_address || 'KM4, Muqdisho, Soomaaliya',
+            footer_text: c.footer_text || '',
+            copyright_text: c.copyright_text || '2026 Amaan Insurance. Xuquuqda oo dhan waa la dhowray.',
+
+            apply_title: f.apply_title || 'Codso Caymiska Hadda',
+            apply_subtitle: f.apply_subtitle || 'Buuxi foomkan, xogtaaduna si toos ah ayay ugu gelaysaa nidaamka.',
+            apply_name_label: f.apply_name_label || 'Magacaaga oo saddexan',
+            apply_name_placeholder: f.apply_name_placeholder || 'Tusaale: Asma Mohamed',
+            apply_email_label: f.apply_email_label || 'Email-kaaga',
+            apply_email_placeholder: f.apply_email_placeholder || 'asma@example.com',
+            apply_phone_label: f.apply_phone_label || 'Lambarka Telefoonka',
+            apply_phone_placeholder: f.apply_phone_placeholder || '+252 61 000 0000',
+            apply_type_label: f.apply_type_label || 'Nooca Caymiska',
+            apply_premium_label: f.apply_premium_label || 'Qiimaha Bishii ($)',
+            apply_coverage_label: f.apply_coverage_label || 'Cadadka Magdhowga ($)',
+            apply_submit_text: f.apply_submit_text || 'Gudbi Codsiga Caymiska',
+
+            contact_form_title: f.contact_form_title || 'Nala Soo Xiriir • Fariin Noo Dir',
+            contact_form_subtitle: f.contact_form_subtitle || 'Su\'aal ama caawimaad ma u baahan tahay? Fariintaadu si toos ah ayay u gaaraysaa Customer Support Dashboard-ka.',
+            contact_name_placeholder: f.contact_name_placeholder || 'Magacaaga Buuxa (Full Name)',
+            contact_email_placeholder: f.contact_email_placeholder || 'Email-kaaga',
+            contact_phone_placeholder: f.contact_phone_placeholder || 'Lambarka Telefoonka / WhatsApp (Tusaale: 061 429 9319)',
+            contact_subject_placeholder: f.contact_subject_placeholder || 'Cinwaanka (Subject)',
+            contact_message_placeholder: f.contact_message_placeholder || 'Qor fariintaada...',
+            contact_submit_text: f.contact_submit_text || 'Dir Fariinta'
+        };
+
+        const fld = (name, label, v, type = 'text') => `
+            <div>
+                <label class="block text-xs font-semibold text-neutral-300 mb-1">${esc(label)}</label>
+                ${type === 'textarea'
+                    ? `<textarea name="${name}" rows="2" class="${INPUT}">${esc(v)}</textarea>`
+                    : `<input name="${name}" type="text" value="${esc(v)}" class="${INPUT}">`}
+            </div>`;
+
+        $('view').innerHTML = `
+            <div class="fade-in space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-neutral-800 pb-4">
+                    <div>
+                        <h2 class="text-lg font-extrabold">Website Content Management</h2>
+                        <p class="text-xs text-neutral-400 mt-0.5">Beddel qoraallada website-ka, placeholders-ka foomamka (sida Magaca), iyo tilmaamaha — eeg Preview kahor intaadan keydin.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <a href="index.html" target="_blank" rel="noopener" class="${BTN_GHOST}">${ic(ICON.globe, 14)} Fur Website-ka</a>
+                        <button type="button" id="wcmSaveTopBtn" class="${BTN}">${ic(ICON.check, 14)} Save Changes</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+                    <form id="wcmForm" class="xl:col-span-7 ${CARD} p-6 space-y-6">
+                        <div class="space-y-4">
+                            <h3 class="text-sm font-bold text-blue-400">1. Qoraallada Guud ee Website-ka</h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                                ${fld('hero_badge', 'Hero Badge (Qoraalka Sare)', val.hero_badge)}
+                                ${fld('hero_title', 'Cinwaanka Hero (Qeybta 1)', val.hero_title)}
+                                ${fld('hero_highlight', 'Cinwaanka Hero (Qeybta Buluugga ah)', val.hero_highlight)}
+                                ${fld('hero_btn1_text', 'Badhanka 1aad ee Hero', val.hero_btn1_text)}
+                                ${fld('hero_btn2_text', 'Badhanka 2aad ee Hero', val.hero_btn2_text)}
+                                ${fld('services_title', 'Cinwaanka Adeegyada', val.services_title)}
+                                <div class="sm:col-span-2">${fld('hero_description', 'Sharaxaadda Hero', val.hero_description, 'textarea')}</div>
+                                <div class="sm:col-span-2">${fld('services_subtitle', 'Sharaxaadda Adeegyada', val.services_subtitle)}</div>
+                                ${fld('pricing_title', 'Cinwaanka Qiimaha', val.pricing_title)}
+                                ${fld('pricing_subtitle', 'Sharaxaadda Qiimaha', val.pricing_subtitle)}
+                                ${fld('contact_title', 'Cinwaanka Xiriirka', val.contact_title)}
+                                ${fld('contact_subtitle', 'Sharaxaadda Xiriirka', val.contact_subtitle)}
+                                ${fld('contact_phone', 'Telefoonka Shirkadda', val.contact_phone)}
+                                ${fld('whatsapp_number', 'Lambarka WhatsApp', val.whatsapp_number)}
+                                ${fld('contact_email', 'Email-ka Shirkadda', val.contact_email)}
+                                ${fld('contact_address', 'Cinwaanka Xafiiska', val.contact_address)}
+                                <div class="sm:col-span-2">${fld('footer_text', 'Qoraalka Footer-ka (ikhtiyaari)', val.footer_text)}</div>
+                                <div class="sm:col-span-2">${fld('copyright_text', 'Qoraalka Copyright-ka', val.copyright_text)}</div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4 pt-5 border-t border-neutral-800">
+                            <h3 class="text-sm font-bold text-blue-400">2. Foomka "Codso Caymiska Hadda"</h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                                ${fld('apply_title', 'Cinwaanka Foomka', val.apply_title)}
+                                ${fld('apply_submit_text', 'Qoraalka Badhanka Gudbinta', val.apply_submit_text)}
+                                <div class="sm:col-span-2">${fld('apply_subtitle', 'Tilmaanta Hoose ee Foomka', val.apply_subtitle)}</div>
+                                ${fld('apply_name_label', 'Label-ka Magaca', val.apply_name_label)}
+                                ${fld('apply_name_placeholder', 'Placeholder-ka Magaca (tusaale: Tusaale: Asma Mohamed)', val.apply_name_placeholder)}
+                                ${fld('apply_email_label', 'Label-ka Email-ka', val.apply_email_label)}
+                                ${fld('apply_email_placeholder', 'Placeholder-ka Email-ka', val.apply_email_placeholder)}
+                                ${fld('apply_phone_label', 'Label-ka Telefoonka', val.apply_phone_label)}
+                                ${fld('apply_phone_placeholder', 'Placeholder-ka Telefoonka', val.apply_phone_placeholder)}
+                                ${fld('apply_type_label', 'Label-ka Nooca Caymiska', val.apply_type_label)}
+                                ${fld('apply_premium_label', 'Label-ka Qiimaha Bishii', val.apply_premium_label)}
+                                ${fld('apply_coverage_label', 'Label-ka Cadadka Magdhowga', val.apply_coverage_label)}
+                            </div>
+                        </div>
+
+                        <div class="space-y-4 pt-5 border-t border-neutral-800">
+                            <h3 class="text-sm font-bold text-blue-400">3. Foomka Fariimaha Macaamiisha ("Fariin Noo Dir")</h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                                ${fld('contact_form_title', 'Cinwaanka Foomka Fariinta', val.contact_form_title)}
+                                ${fld('contact_submit_text', 'Qoraalka Badhanka Fariinta', val.contact_submit_text)}
+                                <div class="sm:col-span-2">${fld('contact_form_subtitle', 'Tilmaanta Foomka Fariinta', val.contact_form_subtitle)}</div>
+                                ${fld('contact_name_placeholder', 'Placeholder-ka Magaca Fariinta', val.contact_name_placeholder)}
+                                ${fld('contact_email_placeholder', 'Placeholder-ka Email-ka Fariinta', val.contact_email_placeholder)}
+                                ${fld('contact_phone_placeholder', 'Placeholder-ka Telefoonka Fariinta', val.contact_phone_placeholder)}
+                                ${fld('contact_subject_placeholder', 'Placeholder-ka Cinwaanka (Subject)', val.contact_subject_placeholder)}
+                                <div class="sm:col-span-2">${fld('contact_message_placeholder', 'Placeholder-ka Sanduuqa Fariinta', val.contact_message_placeholder)}</div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-neutral-800">
+                            <span class="text-xs text-neutral-500">Preview-ga dhanka midig si toos ah ayuu u beddelmayaa kahor intaadan keydin.</span>
+                            <button type="submit" class="${BTN}">${ic(ICON.check, 14)} Save Changes</button>
+                        </div>
+                    </form>
+
+                    <!-- Live Preview Panel -->
+                    <div class="xl:col-span-5 xl:sticky xl:top-24 ${CARD} p-5 space-y-5">
+                        <div class="flex items-center justify-between border-b border-neutral-800 pb-3">
+                            <div>
+                                <p class="text-xs font-extrabold uppercase tracking-wider text-blue-400">Live Preview</p>
+                                <p class="text-[11px] text-neutral-400">Sida macmiilku u arki doono bogga hore (kahor Save)</p>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Preview</span>
+                        </div>
+                        <div id="wcmPreview" class="space-y-4 text-xs"></div>
+                    </div>
+                </div>
+            </div>`;
+
+        const form = $('wcmForm');
+        const preview = $('wcmPreview');
+
+        function renderPreview() {
+            const d = collect(form);
+            preview.innerHTML = `
+                <!-- Hero Preview -->
+                <div class="bg-neutral-950 border border-neutral-800 rounded-2xl p-4 space-y-2.5">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold bg-blue-500/10 text-blue-400 border border-blue-500/20">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> ${esc(d.hero_badge)}
+                    </span>
+                    <h4 class="text-base font-extrabold leading-snug">${esc(d.hero_title)} <span class="text-sky-400">${esc(d.hero_highlight)}</span></h4>
+                    <p class="text-[11px] text-neutral-400 leading-relaxed">${esc(d.hero_description)}</p>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <span class="px-3 py-1.5 rounded-lg bg-blue-600 text-white text-[11px] font-bold">${esc(d.hero_btn1_text)}</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-neutral-900 border border-neutral-700 text-neutral-200 text-[11px] font-bold">${esc(d.hero_btn2_text)}</span>
+                    </div>
+                </div>
+
+                <!-- Application Form Preview -->
+                <div class="bg-neutral-950 border border-neutral-800 rounded-2xl p-4 space-y-3">
+                    <div class="text-center space-y-1">
+                        <h4 class="text-sm font-extrabold">${esc(d.apply_title)}</h4>
+                        <p class="text-[11px] text-neutral-400">${esc(d.apply_subtitle)}</p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="block text-[10px] font-semibold text-neutral-400 mb-1">${esc(d.apply_name_label)}</label>
+                            <input type="text" readonly placeholder="${esc(d.apply_name_placeholder)}" class="w-full px-3 py-2 rounded-lg bg-neutral-900 border border-neutral-800 text-[11px] text-white placeholder-neutral-500">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-semibold text-neutral-400 mb-1">${esc(d.apply_email_label)}</label>
+                            <input type="text" readonly placeholder="${esc(d.apply_email_placeholder)}" class="w-full px-3 py-2 rounded-lg bg-neutral-900 border border-neutral-800 text-[11px] text-white placeholder-neutral-500">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-semibold text-neutral-400 mb-1">${esc(d.apply_phone_label)}</label>
+                            <input type="text" readonly placeholder="${esc(d.apply_phone_placeholder)}" class="w-full px-3 py-2 rounded-lg bg-neutral-900 border border-neutral-800 text-[11px] text-white placeholder-neutral-500">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-semibold text-neutral-400 mb-1">${esc(d.apply_type_label)}</label>
+                            <div class="px-3 py-2 rounded-lg bg-neutral-900 border border-neutral-800 text-[11px] text-neutral-300">🏥 Caafimaad</div>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-semibold text-neutral-400 mb-1">${esc(d.apply_premium_label)}</label>
+                            <div class="px-3 py-2 rounded-lg bg-neutral-900 border border-neutral-800 text-[11px] text-neutral-400">50</div>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-semibold text-neutral-400 mb-1">${esc(d.apply_coverage_label)}</label>
+                            <div class="px-3 py-2 rounded-lg bg-neutral-900 border border-neutral-800 text-[11px] text-neutral-400">10000</div>
+                        </div>
+                    </div>
+                    <div class="w-full py-2.5 rounded-xl azure-gradient text-center font-extrabold text-[11px] text-white">${esc(d.apply_submit_text)}</div>
+                </div>
+
+                <!-- Contact Form Preview -->
+                <div class="bg-neutral-950 border border-neutral-800 rounded-2xl p-4 space-y-2.5">
+                    <h4 class="text-xs font-extrabold">${esc(d.contact_form_title)}</h4>
+                    <p class="text-[11px] text-neutral-400">${esc(d.contact_form_subtitle)}</p>
+                    <input type="text" readonly placeholder="${esc(d.contact_name_placeholder)}" class="w-full px-3 py-2 rounded-lg bg-neutral-900 border border-neutral-800 text-[11px] text-white placeholder-neutral-500">
+                    <input type="text" readonly placeholder="${esc(d.contact_email_placeholder)}" class="w-full px-3 py-2 rounded-lg bg-neutral-900 border border-neutral-800 text-[11px] text-white placeholder-neutral-500">
+                    <input type="text" readonly placeholder="${esc(d.contact_phone_placeholder)}" class="w-full px-3 py-2 rounded-lg bg-neutral-900 border border-neutral-800 text-[11px] text-white placeholder-neutral-500">
+                    <input type="text" readonly placeholder="${esc(d.contact_subject_placeholder)}" class="w-full px-3 py-2 rounded-lg bg-neutral-900 border border-neutral-800 text-[11px] text-white placeholder-neutral-500">
+                    <textarea readonly rows="2" placeholder="${esc(d.contact_message_placeholder)}" class="w-full px-3 py-2 rounded-lg bg-neutral-900 border border-neutral-800 text-[11px] text-white placeholder-neutral-500"></textarea>
+                    <div class="w-full py-2 rounded-lg border border-blue-500/40 bg-blue-500/10 text-blue-300 text-center font-bold text-[11px]">${esc(d.contact_submit_text)}</div>
+                </div>
+
+                <!-- Footer Preview -->
+                <div class="bg-neutral-950 border border-neutral-800 rounded-2xl p-3 text-center space-y-1 text-[10px] text-neutral-400">
+                    <p>${esc(d.contact_phone)} • ${esc(d.contact_email)} • ${esc(d.contact_address)}</p>
+                    ${d.footer_text ? `<p class="text-neutral-300">${esc(d.footer_text)}</p>` : ''}
+                    <p class="text-neutral-500">${esc(d.copyright_text)}</p>
+                </div>
+            `;
+        }
+
+        renderPreview();
+        form.addEventListener('input', renderPreview);
+
+        async function saveWcm() {
+            const d = collect(form);
+            const nextCms = Object.assign({}, c, {
+                hero_btn1_text: d.hero_btn1_text,
+                hero_btn2_text: d.hero_btn2_text,
+                services_title: d.services_title,
+                services_subtitle: d.services_subtitle,
+                pricing_title: d.pricing_title,
+                pricing_subtitle: d.pricing_subtitle,
+                contact_title: d.contact_title,
+                contact_subtitle: d.contact_subtitle,
+                footer_text: d.footer_text,
+                copyright_text: d.copyright_text,
+                forms: Object.assign({}, f, {
+                    apply_title: d.apply_title,
+                    apply_subtitle: d.apply_subtitle,
+                    apply_name_label: d.apply_name_label,
+                    apply_name_placeholder: d.apply_name_placeholder,
+                    apply_email_label: d.apply_email_label,
+                    apply_email_placeholder: d.apply_email_placeholder,
+                    apply_phone_label: d.apply_phone_label,
+                    apply_phone_placeholder: d.apply_phone_placeholder,
+                    apply_type_label: d.apply_type_label,
+                    apply_premium_label: d.apply_premium_label,
+                    apply_coverage_label: d.apply_coverage_label,
+                    apply_submit_text: d.apply_submit_text,
+                    contact_form_title: d.contact_form_title,
+                    contact_form_subtitle: d.contact_form_subtitle,
+                    contact_name_placeholder: d.contact_name_placeholder,
+                    contact_email_placeholder: d.contact_email_placeholder,
+                    contact_phone_placeholder: d.contact_phone_placeholder,
+                    contact_subject_placeholder: d.contact_subject_placeholder,
+                    contact_message_placeholder: d.contact_message_placeholder,
+                    contact_submit_text: d.contact_submit_text
+                })
+            });
+            const payload = {
+                hero_badge: d.hero_badge,
+                hero_title: d.hero_title,
+                hero_highlight: d.hero_highlight,
+                hero_description: d.hero_description,
+                contact_phone: d.contact_phone,
+                whatsapp_number: d.whatsapp_number,
+                contact_email: d.contact_email,
+                contact_address: d.contact_address,
+                cms_data: nextCms
+            };
+            try {
+                S.settings = await api('/site-settings', { method: 'PUT', body: payload });
+                toast('✅ Qoraallada website-ka iyo foomamka waa la keydiyay!');
+            } catch (ex) {
+                toast(ex.message, false);
+            }
+        }
+
+        form.addEventListener('submit', async e => {
+            e.preventDefault();
+            await saveWcm();
+        });
+        $('wcmSaveTopBtn').addEventListener('click', saveWcm);
     }
 
     // ====================================================================
@@ -3113,6 +3472,7 @@
         ];
         if (!SCOPE && isSuper()) {
             list.push({ id: 'team', label: 'Xubnaha Kooxda', icon: 'key', fn: vTeam });
+            list.push({ id: 'wcm', label: 'Website Content Management', icon: 'file', fn: vWebsiteContentMgmt });
             list.push({ id: 'cms', label: 'Website-ka', icon: 'globe', fn: vCms });
         }
         return list;
@@ -3227,6 +3587,7 @@
             archivemsg: () => setMsgArchive(id, true), restoremsg: () => setMsgArchive(id, false), delmsg: () => deleteMsg(id),
             restorepolicy: () => setPolicy(id, 'Active'),
             deletepolicy: () => deletePolicy(id),
+            testcleanup: () => openTestDataCleanupModal(),
             supopen: () => openSupportConversation(id),
             supresolve: () => resolveConversation(id),
             delqr: () => api('/support/quick-replies/' + id, { method: 'DELETE' }).then(() => {

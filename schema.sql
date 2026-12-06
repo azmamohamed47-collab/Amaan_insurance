@@ -407,34 +407,6 @@ ON CONFLICT (id) DO UPDATE SET
   contact_address  = COALESCE(NULLIF(site_settings.contact_address, ''),  EXCLUDED.contact_address);
 
 -- =====================================================================
--- SEED DATA: Sample test policies (only if policies table is empty)
--- =====================================================================
-DO $$
-BEGIN
-  IF NOT EXISTS (SELECT 1 FROM policies LIMIT 1) THEN
-    INSERT INTO policies (name, email, phone, policy_type, premium_amount, coverage_amount, status) VALUES
-      ('Ahmed Sample',   'ahmed.sample@test.so',   '0614000001', 'Caafimaad', 50.00,  10000.00, 'Active'),
-      ('Fatima Sample',  'fatima.sample@test.so',  '0614000002', 'Business',  120.00, 50000.00, 'Active'),
-      ('Omar Sample',    'omar.sample@test.so',    '0614000003', 'Gawaarida', 80.00,  25000.00, 'Pending'),
-      ('Hodan Sample',   'hodan.sample@test.so',   '0614000004', 'Bajaajta',  35.00,  5000.00,  'Active'),
-      ('Yusuf Sample',   'yusuf.sample@test.so',   '0614000005', 'Gaas',      60.00,  15000.00, 'Active');
-  END IF;
-END $$;
-
--- =====================================================================
--- SEED DATA: Sample test messages (only if messages table is empty)
--- =====================================================================
-DO $$
-BEGIN
-  IF NOT EXISTS (SELECT 1 FROM messages LIMIT 1) THEN
-    INSERT INTO messages (name, email, phone, policy_type, message, is_read, channel) VALUES
-      ('Ahmed Sample',  'ahmed.sample@test.so',  '0614000001', 'Caafimaad', 'Waxaan rabaa macluumaad dheeraad ah oo ku saabsan caymiska caafimaadka.', FALSE, 'website'),
-      ('Fatima Sample', 'fatima.sample@test.so', '0614000002', 'Business',  'Boliisiga ganacsiga ma diiwaangaliyaa iyo sida bixinta loo sameeyo?',      FALSE, 'website'),
-      ('Omar Sample',   'omar.sample@test.so',   '0614000003', 'Gawaarida', 'Baabuurkayga waa la xaday. Codsiga sheegashada sideen u gudbinaynaa?',     FALSE, 'whatsapp');
-  END IF;
-END $$;
-
--- =====================================================================
 -- SEED DATA: Quick reply templates (only if empty)
 -- =====================================================================
 DO $$
